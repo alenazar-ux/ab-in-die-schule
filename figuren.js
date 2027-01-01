@@ -160,7 +160,7 @@ const pompon=()=>{const g=new T.Group(),P=[],N=[],C=[],c=[new T.Color('#ffffff')
  const m=new T.Mesh(b,mat('#fff',{vertexColors:true,side:T.DoubleSide,roughness:.4}));m.castShadow=true;g.add(m);return g};
 const baueFigur=o=>{const f=(x,d,r)=>x?.isMaterial?x:mat(x||d,{roughness:r}),g=new T.Group(),piv=new T.Group(),k=new T.Group(),oben=new T.Group();
  g.add(piv);piv.position.y=.95;piv.add(k);k.position.y=-.95;k.add(oben);oben.position.y=.66;
- const pu=f(o.pu,'#0b7a50',.92),pd=f(o.pd,'#07553a',.95),je=f(o.je,'#2f5f9c',.9),ha=mat(hell(o.kopf.haut,.4),{roughness:.62,envMapIntensity:.15}),ro=f(o.schuh,'#d8242f',.5),we=f(o.sohle,'#fff',.5),bd=f(o.band,'#fff',.5),fu=mat('#f4f1e8',{roughness:1});
+ const pu=f(o.pu,'#0b7a50',.92),pd=f(o.pd,'#07553a',.95);if(!o.pu){pu.name='pu';pd.name='pd'}const je=f(o.je,'#2f5f9c',.9),ha=mat(hell(o.kopf.haut,.4),{roughness:.62,envMapIntensity:.15}),ro=f(o.schuh,'#d8242f',.5),we=f(o.sohle,'#fff',.5),bd=f(o.band,'#fff',.5),fu=mat('#f4f1e8',{roughness:1});
  mesh(new T.LatheGeometry([[0,-.1],[.27,-.09],[.345,.02],[.35,.2],[.31,.4],[.22,.55],[.1,.62],[0,.63]].map(q=>new T.Vector2(...q)),32),pu,0,0,0,oben).scale.z=.86;
  mesh(new T.TorusGeometry(.325,.045,10,30),pd,0,-.06,0,oben).rotation.x=1.57;mesh(new T.TorusGeometry(.215,.085,12,30),pu,0,.58,.02,oben).rotation.x=1.5;
  kugel(pu,0,.45,.24,.29,.24,.14,oben);if(o.futter){mesh(new T.TorusGeometry(.2,.06,10,28),fu,0,.635,.03,oben).rotation.x=1.45;kugel(fu,0,.56,.27,.2,.12,.1,oben)}
