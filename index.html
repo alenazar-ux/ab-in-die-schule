@@ -56,6 +56,12 @@ button:focus-visible{outline:4px solid #2f7fe0;outline-offset:3px}
 #cover .zeile{position:absolute;left:max(24px,var(--sl));bottom:22px;pointer-events:auto;justify-content:flex-start}
 #blende{position:absolute;inset:0;background:#173f34;opacity:0;pointer-events:none;transition:opacity .28s;z-index:2}#blende.zu{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#wunsch{position:absolute;right:calc(14px + env(safe-area-inset-right));top:78px;pointer-events:auto;font:700 clamp(18px,5vmin,26px)/1 Skranji,sans-serif;background:#ffc72e;color:#1c2333;border:4px solid #1c2333;border-radius:20px;padding:13px 18px 16px;box-shadow:0 5px 0 #b88a10;z-index:6}
+#handy{position:absolute;left:calc(14px + env(safe-area-inset-left));top:78px;pointer-events:auto;font:700 clamp(17px,4.6vmin,24px)/1 Skranji,sans-serif;background:#5fd0ff;color:#1c2333;border:4px solid #1c2333;border-radius:18px;padding:12px 16px 14px;box-shadow:0 5px 0 #2a7fa8;z-index:6}#handy:active{transform:translateY(3px)}#blitz{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}#mliste img{width:100%;max-width:320px;border:5px solid #fffdf4;border-radius:10px;display:block}#mliste button:disabled{opacity:.5}
+#menu{position:absolute;inset:0;z-index:30;background:#173f34f7;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:auto;overflow:auto;color:#fffdf4}#menu[hidden]{display:none}
+#menu h2{font:700 clamp(22px,6.5vmin,38px)/1.1 Skranji,sans-serif;margin:0}#mliste{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:min(980px,100%)}
+#mliste button{min-height:74px;border:4px solid #1c2333;border-radius:18px;background:#fffdf4;color:#1c2333;font:700 clamp(16px,4.4vmin,22px)/1.1 Barlow,sans-serif;padding:8px 10px;box-shadow:0 5px 0 #0c241d}#mliste button small{display:block;font-weight:600;font-size:.74em;opacity:.75;margin-top:3px}#mliste button:active,#wunsch:active,#mzu:active{transform:translateY(3px)}
+#mzu{border:4px solid #1c2333;border-radius:16px;background:#ffc72e;color:#1c2333;font:700 20px/1 Barlow,sans-serif;padding:13px 26px;flex:none}
 </style>
 </head>
 <body>
@@ -68,7 +74,7 @@ button:focus-visible{outline:4px solid #2f7fe0;outline-offset:3px}
  <div id="hud" hidden><div><svg viewBox="0 0 24 24"><path d="M12 1.500l3.200 6.800 7.300 1-5.400 5.200 1.400 7.400L12 18.300l-6.500 3.600 1.400-7.400L1.500 9.300l7.300-1z" fill="#ffc72e" stroke="#1c2333" stroke-width="1.6"/></svg><span id="sz">0</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#1c2333" stroke-width="2.6"/><path d="M12 6v6l4 2.500" fill="none" stroke="#e8483c" stroke-width="2.600" stroke-linecap="round"/></svg><span id="uz"></span></div></div>
  <div id="auf" role="status" hidden></div><div id="ruf" role="status"></div>
  <div class="blase" id="bl" hidden></div><div id="tipp" hidden>Tippen: weiter</div><div id="wahl" hidden></div>
- <div id="frage" hidden><div><small id="fn"></small><div id="ft"></div></div></div><div id="antw" hidden></div>
+ <div id="frage" hidden><div><small id="fn"></small><div id="ft"></div></div></div><div id="antw" hidden></div><div id="blitz"></div><button id="handy" hidden>Handy</button><button id="wunsch" hidden>Ich möchte …</button><section id="menu" hidden><h2 id="mtitel"></h2><div id="mliste"></div><button id="mzu">Zurück</button></section>
  <section id="heft" hidden><small id="hn"></small><div id="ht"></div><canvas id="mal"></canvas><div id="ha" hidden></div><button id="neu">Noch mal</button></section>
  <section id="cover"><h1>Logan's <span>School Days</span><small>Ab in die Schule!</small></h1><div class="zeile"><button class="go" id="los">Los geht’s!</button><button class="go zwei" id="neust" hidden>Neu anfangen</button></div></section>
  <section class="tafel" id="karte" hidden><h2 id="kt"></h2><p id="kp"></p><button class="go" id="kw"></button></section>
